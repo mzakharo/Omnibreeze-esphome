@@ -18,7 +18,7 @@ esphome:
   friendly_name: OmniBreeze Fan
 
 esp32:
-  board: esp32-s3-devkitm-1
+  board: esp32-c3-devkitm-1
   framework:
     type: arduino
 
@@ -36,8 +36,6 @@ wifi:
 captive_portal:
 
 api:
-  encryption:
-    key: !secret api_encryption_key
 
 ota:
   - platform: esphome
@@ -52,11 +50,11 @@ time:
 # GPIO5 RX connects directly to ZO
 uart:
   rx_pin:
-    number: GPIO5
-    inverted: true
+    number: GPIO0
+    inverted: false
   tx_pin:
-    number: GPIO6
-    inverted: true
+    number: GPIO1
+    inverted: false
   baud_rate: 9600
 
 tuya:
